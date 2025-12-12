@@ -8,6 +8,7 @@
 //     </div>
 // </li>
 
+
 let createElement = (userInput)=>{
     //li tag
     let todoElement = document.createElement("li")
@@ -39,13 +40,20 @@ let createElement = (userInput)=>{
 let form = document.querySelector(".todo-form")
 let userData = document.querySelector(".todo-input")
 let TodoList = document.querySelector(".todo_lists")
+let conditonIndex =-1
 // crate new todo 
 form.addEventListener("submit",(e)=>{
     e.preventDefault()
-    let text = userData.value 
-    let newTodo = createElement(text)
-    console.log(newTodo)
-    TodoList.append(newTodo)
+    let text = userData.value
+    if(conditonIndex === -1){
+        let newTodo = createElement(text)
+       TodoList.append(newTodo)
+    }else{
+        
+      let li =  TodoList.children[conditonIndex]
+      li.querySelector(".todo_text").innerText =text;
+      conditonIndex=-1
+    }
     form.reset()
 })
 // delete todo
@@ -56,9 +64,13 @@ TodoList.addEventListener("click",(e)=>{
         button_div_parent.parentNode.remove()
 
     }else if( button_div.innerText == "Edit"){
-           let button_div_parent = button_div.parentNode
-           let pre_edit_text =button_div_parent.previousSibling.innerText
-           userData.value = pre_edit_text
+           let li = button_div.closest("li")
+           let spanText =li.querySelector(".todo_text").innerText
+           
+          
+           userData.value = spanText
+           conditonIndex = Array.from(TodoList.children).indexOf(li) // make array from todonodelist
+           console.log(conditonIndex)
     }
 })
 
